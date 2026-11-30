@@ -20,6 +20,21 @@ export function formattedPeriod(objective) {
 }
 
 /**
+ * Return true if an objective owned by `parent` belongs to `item`, that is, if
+ * it is owned by the item itself or by its direct parent.
+ *
+ * `parent` is either a document reference, a bound document or a path.
+ */
+export function isOwnOrInheritedObjective(item, parent) {
+  const path = (ref) => (typeof ref === 'string' ? ref : ref?.path);
+
+  return [item, item?.department || item?.organization]
+    .filter(Boolean)
+    .map(path)
+    .includes(path(parent));
+}
+
+/**
  * Compare two key results for sorting.
  *
  * The returned function returns a negative number if `a` should come before

@@ -62,7 +62,8 @@ async function activate(event, rootHandler) {
 
 const card = ref(null);
 const isGhost = computed(
-  () => objective.value.archived || (isInheritedObjective.value && !hasOwnKeyResult.value)
+  () =>
+    objective.value?.archived || (isInheritedObjective.value && !hasOwnKeyResult.value)
 );
 
 const commonTagProps = {

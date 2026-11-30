@@ -8,6 +8,7 @@ import { useActiveObjectiveStore } from '@/store/activeObjective';
 import { db } from '@/config/firebaseConfig';
 import { DEFAULT_OKR_PERIOD, getPeriods } from '@/config/periods';
 import { PeriodSerializer } from '@/util/period';
+import { isOwnOrInheritedObjective } from '@/util/okr';
 import { useActiveItemStore } from '@/store/activeItem';
 
 export const useOkrsStore = defineStore('okrs', () => {
@@ -68,8 +69,11 @@ export const useOkrsStore = defineStore('okrs', () => {
           return (
             // Filter out archived objectives ...
             !oc.objective.archived &&
-            // ... and those that aren't external.
-            !_objectives.value.map((o) => o.id).includes(oc.objective.id)
+            // ... those that aren't external ...
+            !_objectives.value.map((o) => o.id).includes(oc.objective.id) &&
+            // ... and those no longer owned by the parent of the active
+            // item, e.g. after the item has been moved.
+            isOwnOrInheritedObjective(itemStore.item, oc.objective.parent)
           );
         })
         .map((oc) => oc.objective),
