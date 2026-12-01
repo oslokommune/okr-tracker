@@ -66,7 +66,7 @@ function isChecked(objective) {
 
 function isCheckable(objective) {
   const objectiveCard = objectiveCards.value.find(
-    (card) => card.ref.getAttribute('data-id') === objective.id
+    (card) => card.ref?.getAttribute('data-id') === objective.id
   );
   return !objectiveCard?.isGhost && showWorkbenchToggles.value;
 }

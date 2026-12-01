@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [UNRELEASED]
+
+### Fixed
+
+- Fixed a bug that would leave the Gantt chart empty for a product or department
+  that had been moved to another parent while still having key results on
+  objectives owned by its previous parent.
+
 ## [5.3.0] 2026-11-19
 
 ### Added

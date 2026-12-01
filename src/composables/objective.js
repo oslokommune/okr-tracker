@@ -4,13 +4,12 @@ import { globalFirestoreOptions, useCollection, useDocument } from 'vuefire';
 import { doc, collection, query, where } from 'firebase/firestore';
 import { db } from '@/config/firebaseConfig';
 import { uniqueBy } from '@/util';
+import { isOwnOrInheritedObjective } from '@/util/okr';
 import { useAuthStore } from '@/store/auth';
 import { useActiveItemStore } from '@/store/activeItem';
 
 export function useObjective(objectiveId) {
-  const { item, isProduct, isDepartment, isOrganization } = storeToRefs(
-    useActiveItemStore()
-  );
+  const { item } = storeToRefs(useActiveItemStore());
   const { hasEditRights } = storeToRefs(useAuthStore());
 
   const itemPath = computed(() => item.value?.path);
@@ -30,25 +29,8 @@ export function useObjective(objectiveId) {
             );
 
             // Ensure that the objective is owned by `item` or direct ancestor
-            if (objective.parent.path !== item.value.path) {
-              // The objective must be owned by the product parent department
-              if (
-                isProduct.value &&
-                objective.parent.path !== item.value.department.path
-              ) {
-                return null;
-              }
-              // The objective must be owned by the department parent organization
-              if (
-                isDepartment.value &&
-                objective.parent.path !== item.value.organization.path
-              ) {
-                return null;
-              }
-              // The objective must be owned by the organization itself
-              if (isOrganization.value) {
-                return null;
-              }
+            if (!isOwnOrInheritedObjective(item.value, objective.parent)) {
+              return null;
             }
 
             return objective.archived && !hasEditRights.value ? null : objective;
