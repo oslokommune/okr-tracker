@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [UNRELEASED]
 
+### Added
+
+- Added a usage overview for super admins, showing the organizations,
+  departments and products that have objectives in each month of a year.
+
 ### Fixed
 
 - Fixed a bug that would leave the Gantt chart empty for a product or department

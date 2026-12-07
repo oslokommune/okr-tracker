@@ -456,6 +456,15 @@
     "objects": {
       "showArchived": "View archived objects"
     },
+    "usage": {
+      "title": "Usage overview",
+      "description": "Organizations, departments and products count as active in the months where they have at least one objective. Objectives of underlying departments and products are included. Anything archived is left out.",
+      "year": "Year",
+      "hideInactive": "Hide inactive",
+      "active": "Active",
+      "activeItems": "Number of active",
+      "objectives": "Number of objectives"
+    },
     "users": {
       "edit": "Change user",
       "image": "Profile image",

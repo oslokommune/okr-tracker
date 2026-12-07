@@ -1,8 +1,11 @@
 <script setup>
+import { storeToRefs } from 'pinia';
 import { useLocalStorage } from '@vueuse/core';
 import '@oslokommune/punkt-elements/dist/pkt-checkbox.js';
+import { useAuthStore } from '@/store/auth';
 import ItemList from './ItemList.vue';
 
+const { isSuperAdmin } = storeToRefs(useAuthStore());
 const showArchived = useLocalStorage('admin-show-archived-items', false);
 </script>
 
@@ -37,5 +40,14 @@ const showArchived = useLocalStorage('admin-show-archived-items', false);
         @value-change="showArchived = $event.detail"
       />
     </div>
+
+    <RouterLink
+      v-if="isSuperAdmin"
+      class="pkt-link pkt-link--icon-right"
+      :to="{ name: 'AdminUsage' }"
+    >
+      <pkt-icon class="pkt-link__icon" name="chevron-right" />
+      {{ $t('admin.usage.title') }}
+    </RouterLink>
   </div>
 </template>

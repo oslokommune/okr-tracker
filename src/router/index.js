@@ -66,6 +66,12 @@ const routes = [
         name: 'CreateProduct',
         component: CreateProduct,
       },
+      {
+        path: 'usage',
+        name: 'AdminUsage',
+        component: () => import('@/views/Admin/AdminUsage.vue'),
+        beforeEnter: () => useAuthStore().isSuperAdmin || { name: 'Admin' },
+      },
     ],
   },
   {
