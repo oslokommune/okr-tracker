@@ -10,6 +10,10 @@ All notable changes to this project will be documented in this file. The format 
   that had been moved to another parent while still having key results on
   objectives owned by its previous parent.
 
+### Security
+
+- Updated dependencies to address potential security vulnerabilities.
+
 ## [5.3.0] 2026-11-19
 
 ### Added
