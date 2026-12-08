@@ -455,6 +455,15 @@
     "objects": {
       "showArchived": "Vis arkiverte objekter"
     },
+    "usage": {
+      "title": "Bruksoversikt",
+      "description": "Organisasjoner, produktområder og produkter regnes som aktive i de månedene de har minst ett mål. Mål i underliggende produktområder og produkter telles med. Det som er arkivert, telles ikke.",
+      "year": "År",
+      "hideInactive": "Skjul inaktive",
+      "active": "Aktive",
+      "activeItems": "Antall aktive",
+      "objectives": "Antall mål"
+    },
     "users": {
       "edit": "Endre bruker",
       "image": "Profilbilde",
