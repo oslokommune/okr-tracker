@@ -30,9 +30,8 @@ const props = defineProps({
 
 const emit = defineEmits(['create', 'update', 'archive', 'restore', 'add-key-result']);
 
-const { user, isAdminOfCurrentItemOrganization, isSuperAdmin } = storeToRefs(
-  useAuthStore()
-);
+const { user, isAdminOfCurrentItemOrganization, isSuperAdmin } =
+  storeToRefs(useAuthStore());
 const { organizationTree } = storeToRefs(useActiveOrganizationStore());
 const { item: activeItem } = storeToRefs(useActiveItemStore());
 const { objective: activeObjective, objectiveRef: activeObjectiveRef } = storeToRefs(

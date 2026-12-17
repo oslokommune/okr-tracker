@@ -14,7 +14,7 @@ function getParent(node, index, list) {
 
   for (let i = 0; i < index; i += 1) {
     if (+list[i][1] < +node[1]) {
-      parentId = list[i][2]; // eslint-disable-line
+      parentId = list[i][2];
     } else if (+list[i][1] > +node[1]) {
       parentId = null;
     }

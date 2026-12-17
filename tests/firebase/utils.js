@@ -12,7 +12,7 @@ export async function withAuthenticatedUser(env, userId, callback) {
 
 export async function expectPermissionDenied(promise) {
   const errorResult = await assertFails(promise);
-  expect(errorResult.code).toBe('permission-denied' || 'PERMISSION_DENIED');
+  expect(errorResult.code).toBe('permission-denied');
 }
 
 export async function expectAddSucceeds(promise) {

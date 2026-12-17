@@ -248,7 +248,7 @@ See the [Firebase documentation](https://firebase.google.com/docs/hosting/github
 [ESlint](https://eslint.org) (including [Prettier](https://prettier.io/) configured to be executed as a linter rule) and [Stylelint](https://stylelint.io) are used for code formatting and linting. The style scripts also run Prettier on the SCSS files, which ESLint does not cover. See configuration in the following files:
 
 ```
-./.eslintrc.cjs
+./eslint.config.js
 ./.prettierrc.cjs
 ./.stylelintrc.cjs
 ```

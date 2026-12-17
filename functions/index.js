@@ -1,5 +1,3 @@
-/* eslint-disable import/extensions */
-/* eslint-disable import/no-mutable-exports */
 import { initializeApp } from 'firebase-admin/app';
 import handleKpiProgress from './kpi/progress/index.js';
 import handleKpiGoals from './kpi/goals/index.js';

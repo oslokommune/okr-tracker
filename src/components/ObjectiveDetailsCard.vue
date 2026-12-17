@@ -24,9 +24,8 @@ const props = defineProps({
   },
 });
 
-const { user, isSuperAdmin, isAdminOfCurrentItemOrganization } = storeToRefs(
-  useAuthStore()
-);
+const { user, isSuperAdmin, isAdminOfCurrentItemOrganization } =
+  storeToRefs(useAuthStore());
 
 const contributors = computed(() =>
   uniqueBy(

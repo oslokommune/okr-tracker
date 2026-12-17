@@ -33,9 +33,8 @@ const router = useRouter();
 const i18n = useI18n();
 const toast = useToast();
 
-const { user, isSuperAdmin, isAdminOfCurrentItemOrganization } = storeToRefs(
-  useAuthStore()
-);
+const { user, isSuperAdmin, isAdminOfCurrentItemOrganization } =
+  storeToRefs(useAuthStore());
 const { item } = storeToRefs(useActiveItemStore());
 const { objective, objectivePeriod } = storeToRefs(useActiveObjectiveStore());
 const {

@@ -43,7 +43,7 @@ const archive = async (clientRef) => {
   try {
     return updateDocument(clientRef, { archived: true });
   } catch (error) {
-    throw new Error(`Could not archive client ${clientRef.id}`);
+    throw new Error(`Could not archive client ${clientRef.id}`, { cause: error });
   }
 };
 
@@ -54,7 +54,7 @@ const remove = async (clientRef) => {
   try {
     return deleteDoc(clientRef);
   } catch (error) {
-    throw new Error(`Could not delete client ${clientRef.id}`);
+    throw new Error(`Could not delete client ${clientRef.id}`, { cause: error });
   }
 };
 
@@ -76,7 +76,9 @@ const createSecret = async (clientRef) => {
     });
     return secret;
   } catch (error) {
-    throw new Error(`Could not create secret for client ${clientRef.id}`);
+    throw new Error(`Could not create secret for client ${clientRef.id}`, {
+      cause: error,
+    });
   }
 };
 
@@ -93,7 +95,9 @@ const rotateSecret = async (clientRef) => {
     return secret;
   } catch (error) {
     console.log(error);
-    throw new Error(`Could not rotate secret for client ${clientRef.id}`);
+    throw new Error(`Could not rotate secret for client ${clientRef.id}`, {
+      cause: error,
+    });
   }
 };
 
