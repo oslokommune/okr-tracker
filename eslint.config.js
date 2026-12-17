@@ -12,7 +12,7 @@ export default defineConfig([
   prettierRecommended,
   {
     languageOptions: {
-      globals: { ...globals.browser, ...globals.node, ...globals.jest },
+      globals: { ...globals.browser, ...globals.node, ...globals.vitest },
     },
     rules: {
       'array-callback-return': 'error',

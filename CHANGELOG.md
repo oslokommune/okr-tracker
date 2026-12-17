@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file. The format 
 ### Changed
 
 - Upgraded from ESLint 8 to ESLint 10, and from Prettier 2 to Prettier 3.
+- Replaced Jest with Vitest.
 
 ### Fixed
 
