@@ -21,9 +21,8 @@ const router = useRouter();
 const i18n = useI18n();
 const toast = useToast();
 
-const { item, itemType, isOrganization, isDepartment, isProduct } = storeToRefs(
-  useActiveItemStore()
-);
+const { item, itemType, isOrganization, isDepartment, isProduct } =
+  storeToRefs(useActiveItemStore());
 const { organizations } = storeToRefs(useTrackerStore());
 const { departments } = storeToRefs(useActiveOrganizationStore());
 

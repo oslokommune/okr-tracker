@@ -1,7 +1,6 @@
 import { DocumentReference } from 'firebase/firestore';
 import 'firebase/compat/firestore';
 
-/* eslint-disable valid-typeof */
 export default function validateCreateProps(props, data) {
   Object.entries(props).forEach(async ([prop, { type, required }]) => {
     // Check existence

@@ -30,7 +30,7 @@ async function save() {
     emit('close');
   } catch (error) {
     toast.error(i18n.t('toaster.error.users', list.length));
-    throw new Error(error);
+    throw new Error(error, { cause: error });
   }
 
   isLoading.value = false;

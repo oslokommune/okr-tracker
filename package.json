@@ -13,8 +13,8 @@
     "deploy": ". ./.env.production && sed -i -e \"s|<host>|$VITE_API_GATEWAY_URL|g\" public/openapi.yaml && npm run build && sed -i -e \"s|$VITE_API_GATEWAY_URL|<host>|g\" public/openapi.yaml && firebase deploy --project=production",
     "deploy:test": "npm run build:test && firebase deploy --project=development",
     "deploy:feature_branch": "npm run build && firebase hosting:channel:deploy --project=production $npm_config_name",
-    "lint": "eslint ./src ./functions ./extras ./tests --ext .js,.vue,.gs",
-    "lint:fix": "eslint ./src ./functions ./extras ./tests --ext .js,.vue,.gs --fix",
+    "lint": "eslint ./src ./functions ./extras ./tests",
+    "lint:fix": "eslint ./src ./functions ./extras ./tests --fix",
     "lint:style": "stylelint 'src/**/*.scss' 'src/**/*.vue' && prettier --check 'src/**/*.scss'",
     "lint:style:fix": "stylelint 'src/**/*.scss' 'src/**/*.vue' --fix && prettier --write 'src/**/*.scss'",
     "export_mock_data": "firebase emulators:export ./mock_data"
@@ -57,23 +57,21 @@
     "vuefire": "^3.2.3"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.28.6",
     "@babel/preset-env": "^7.16.5",
+    "@eslint/js": "^10.0.1",
     "@firebase/rules-unit-testing": "^5.0.2",
     "@oslokommune/punkt-css": "^18.9.6",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vue/compiler-sfc": "^3.4.29",
-    "eslint": "^8.44.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-import-resolver-alias": "^1.1.2",
-    "eslint-plugin-import": "^2.26.0",
-    "eslint-plugin-prettier": "^4.2.1",
-    "eslint-plugin-vue": "^10.11.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-vue": "^10.13.0",
     "firebase-tools": "^16.0.0",
+    "globals": "^17.15.0",
     "jest": "^29.7.0",
     "postcss-html": "^2.0.0",
-    "prettier": "^2.5.1",
+    "prettier": "^3.10.3",
     "sass": "^1.45.1",
     "stylelint": "^17.16.0",
     "stylelint-config-html": "^2.0.0",
@@ -82,7 +80,7 @@
     "stylelint-config-recommended-vue": "^2.0.0",
     "stylelint-order": "^8.1.1",
     "vite": "^8.4.4",
-    "vue-eslint-parser": "^10.4.1"
+    "vue-eslint-parser": "^10.5.1"
   },
   "overrides": {
     "gaxios": {

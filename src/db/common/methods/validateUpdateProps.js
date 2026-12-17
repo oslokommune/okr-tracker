@@ -1,10 +1,8 @@
 import { deleteField, DocumentReference } from 'firebase/firestore';
 import 'firebase/compat/firestore';
 
-/* eslint-disable valid-typeof */
 export default function validateUpdateProps(props, data) {
   Object.entries(props).forEach(([prop, { type }]) => {
-    // eslint-disable-next-line valid-typeof
     if (Object.hasOwnProperty.call(data, prop)) {
       // ... check that the referenced document exists
       if (type === 'reference') {

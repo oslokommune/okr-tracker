@@ -46,7 +46,7 @@ export const remove = async (user) => {
       deleteDoc(userRef),
     ]);
   } catch (error) {
-    throw new Error(`Could not delete user ${user.id}`);
+    throw new Error(`Could not delete user ${user.id}`, { cause: error });
   }
 };
 
@@ -58,7 +58,7 @@ export const update = async (user, data) => {
   try {
     return updateDocument(doc(db, 'users', user.id), data);
   } catch (error) {
-    throw new Error(`Could not update user ${user.id}`);
+    throw new Error(`Could not update user ${user.id}`, { cause: error });
   }
 };
 
@@ -71,7 +71,7 @@ export const addUsers = async (userList) => {
   try {
     return Promise.all(promises);
   } catch (error) {
-    throw new Error(error);
+    throw new Error(error, { cause: error });
   }
 };
 
@@ -89,6 +89,6 @@ async function removeFromTeams(collectionRef, userRef) {
       )
     );
   } catch (error) {
-    throw new Error(error.message);
+    throw new Error(error.message, { cause: error });
   }
 }

@@ -129,7 +129,6 @@ router.get('/:id', param('id').trim().escape(), async (req, res) => {
         const tmp = await progress.createdBy.get().then((snapshot) => snapshot.data());
         progressCreatedBy = tmp.displayName;
       } else {
-        // eslint-disable-next-line prefer-destructuring
         progressCreatedBy = progress.createdBy;
       }
 

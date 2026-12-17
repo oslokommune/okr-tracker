@@ -45,7 +45,7 @@ const create = async (collectionRef, parentId, data) => {
 
     return createDocument(collection(parentRef, 'progress'), data);
   } catch (error) {
-    throw new Error(error);
+    throw new Error(error, { cause: error });
   }
 };
 

@@ -120,7 +120,8 @@ $-border-color: var(--pkt-color-border-gray);
   }
 
   > div.#{$-module-name}-menu-item__inner:focus-visible {
-    box-shadow: 0px 0px 0px 0.125rem var(--pkt-color-text-action-active),
+    box-shadow:
+      0px 0px 0px 0.125rem var(--pkt-color-text-action-active),
       0px 0px 0px 0.375rem var(--pkt-color-border-states-focus);
   }
 

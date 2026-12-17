@@ -15,7 +15,7 @@ export default async function deleteDocument(update, document) {
     await update(id, metadata.edited());
     await deleteDoc(document);
     return true;
-  } catch ({ message }) {
-    throw new Error(`Could not delete ${path}: ${message}`);
+  } catch (error) {
+    throw new Error(`Could not delete ${path}: ${error.message}`, { cause: error });
   }
 }

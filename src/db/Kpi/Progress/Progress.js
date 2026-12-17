@@ -24,7 +24,7 @@ const get = async (kpiId, date) => {
       !snapshot.empty ? snapshot.docs[0] : null
     );
   } catch (error) {
-    throw new Error(error);
+    throw new Error(error, { cause: error });
   }
 };
 
@@ -84,7 +84,7 @@ const update = async (kpiId, data, progressValueId) => {
     await refreshKPILatestValue(kpiRef);
     return ref;
   } catch (error) {
-    throw new Error(error);
+    throw new Error(error, { cause: error });
   }
 };
 

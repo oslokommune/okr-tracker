@@ -1,5 +1,3 @@
-/* eslint no-bitwise: 0 */
-
 /**
  * cyrb53 (c) 2018 bryc (github.com/bryc)
  *

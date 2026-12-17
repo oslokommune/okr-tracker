@@ -9,6 +9,10 @@ All notable changes to this project will be documented in this file. The format 
 - Added a usage overview for super admins, showing the organizations,
   departments and products that have objectives in each month of a year.
 
+### Changed
+
+- Upgraded from ESLint 8 to ESLint 10, and from Prettier 2 to Prettier 3.
+
 ### Fixed
 
 - Fixed a bug that would leave the Gantt chart empty for a product or department
