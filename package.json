@@ -37,7 +37,7 @@
     "date-fns": "^2.29.0",
     "dompurify": "^3.5.0",
     "echarts": "^6.1.0",
-    "firebase": "^12.19.0",
+    "firebase": "^13.5.1",
     "flatpickr": "^4.6.13",
     "focus-trap": "^7.6.0",
     "fuse.js": "^7.0.0",
@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@firebase/rules-unit-testing": "^5.0.2",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@oslokommune/punkt-css": "^18.9.6",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vue/compiler-sfc": "^3.4.29",
